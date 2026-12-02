@@ -1,7 +1,7 @@
 name: Postman Spec Lint
 
 on:
-  workflow_dispatch: 
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
@@ -12,16 +12,21 @@ jobs:
     env:
       POSTMAN_API_KEY: ${{ secrets.POSTMAN_API_KEY }}
       SPEC_PATH: api/postair-weather-api/v1/postair-openapi.yaml
+      RULESET_PATH: api/rules/spectral.yaml
       WORKSPACE_ID: 123fe8c8-b8dc-45be-8760-a574b6bf0da9
     steps:
       - uses: actions/checkout@v4
 
       - name: Install Postman CLI
-        run: curl -o- "https://dl-cli.pstmn.io/install/linux64.sh" | sh
+        run: curl -o- "https://pstmn.io" | sh
 
       - name: Log in to Postman
         run: postman login --with-api-key "$POSTMAN_API_KEY"
 
-      # Warnings and errors both fail the job
-      - name: Lint OpenAPI spec
+      # Step 1: Runs governance rules configured in your Postman Workspace
+      - name: Lint OpenAPI spec (Workspace Rules)
         run: postman spec lint "$SPEC_PATH" --workspace-id "$WORKSPACE_ID" --fail-severity warning --report-events
+
+      # Step 2: Runs your local repository Spectral ruleset
+      - name: Lint OpenAPI spec (Local Ruleset)
+        run: postman spec lint "$SPEC_PATH" --ruleset "$RULESET_PATH" --fail-severity warning --report-events
