@@ -1,8 +1,0 @@
-$kind: http-request
-description: Returns a list of forecasts
-url: "{{baseUrl}}/forecast"
-method: GET
-headers:
-  Accept: application/json
-examples: ./.resources/Retrieve forecast.resources/examples
-order: 1000
