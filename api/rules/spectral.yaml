@@ -1,0 +1,16 @@
+extends: [[spectral:oas, off]]
+
+rules:
+  operation-operationId: error
+  operation-description: warn
+  operation-tags: error
+  info-contact: warn
+
+  postair-get-documents-404:
+    description: Every GET operation must document a 404 response.
+    message: "{{path}} has no 404 response documented"
+    severity: warn
+    given: "$.paths[*].get.responses"
+    then:
+      field: "404"
+      function: truthy
