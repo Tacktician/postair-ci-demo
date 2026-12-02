@@ -1,23 +1,3 @@
-# PostAir Weather API — corrected spec (governance + syntax clean).
-#
-# Fixes applied vs the previous (pre-governance-fix) revision in git history:
-#   SYNTAX (was blocking full governance analysis):
-#     - Quoted every HTTP status-code key ("200", "404", ...). Unquoted numeric
-#       keys parse as numbers; OpenAPI requires Responses Object keys to be
-#       strings. This also cleared the cascading content/media-range errors.
-#   GOVERNANCE (spectral:oas recommended, surfaced once syntax was clean):
-#     - info-contact          -> added info.contact
-#     - oas3-api-servers      -> added a servers entry
-#     - operation-operationId -> added lower-hyphen-case operationId per operation
-#   GOVERNANCE (schema $ref rule) + array-items:
-#     - Extracted inline header/parameter schemas into components.schemas and
-#       referenced them with $ref.
-#     - Gave components.schemas.airportCodes a sibling `items`.
-#   TIDY (non-lint): corrected two copy-paste example keys (403/500 responses).
-#   CONTENT TYPES: standardized every response body on `application/json`. Error
-#     payloads keep the RFC 9457 / 7807 Problem Details *schema* shape
-#     (see components.schemas.problemDetail); only the media-type label is
-#     unified, so error and success responses share one content type.
 openapi: 3.1.0
 info:
   title: 'postair-weather-api'
