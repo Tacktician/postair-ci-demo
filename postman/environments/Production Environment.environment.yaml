@@ -1,0 +1,14 @@
+name: Production Environment
+color: 0
+values:
+  - key: apiKey
+    value: demo-key
+    enabled: true
+  - key: baseUrl
+    value: https://education.postmanlabs.com/v1/weather
+    enabled: true
+  - key: airportCode
+    value: ATL
+    enabled: true
+createdAt: 2026-06-23T22:51:51.000Z
+updatedAt: 2026-08-12T00:06:10.000Z
