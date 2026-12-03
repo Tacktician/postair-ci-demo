@@ -1,0 +1,35 @@
+name: Postman Workspace Sync
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - '.gitignore'
+      - 'docs/**'
+
+concurrency:
+  group: postman-workspace-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      POSTMAN_API_KEY: ${{ secrets.POSTMAN_API_KEY }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install Postman CLI
+        run: |
+          curl -o- "https://dl-cli.pstmn.io/install/linux64.sh" | sh
+          postman --version
+
+      - name: Authenticate Postman CLI
+        run: postman login --with-api-key "$POSTMAN_API_KEY"
+
+      - name: Validate workspace
+        run: postman workspace prepare
+
+      - name: Publish to Postman Cloud
+        run: postman workspace push -y --report-events
+~                                                      
