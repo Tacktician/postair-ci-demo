@@ -1,5 +1,8 @@
 $kind: http-request
-description: Returns a list of turbulence reports
+description: |-
+  Returns turbulence reports. `turbulenceReport.severity` is one of `mild`, `moderate`, `severe` ; `altitude.feet` is the report altitude.
+
+  Query params: `airportCode` (Optional, e.g. `ATL`)
 url: "{{baseUrl}}/turbulence?airportCode=ATL"
 method: GET
 headers:

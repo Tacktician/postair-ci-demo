@@ -1,0 +1,6 @@
+name: Dev Environment
+values:
+  - key: baseUrl
+    value: ''
+  - key: apiKey
+    secret: true

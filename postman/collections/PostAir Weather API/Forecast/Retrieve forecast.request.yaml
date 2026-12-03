@@ -1,5 +1,8 @@
 $kind: http-request
-description: Returns a list of forecasts
+description: |-
+  Returns weather forecasts. Each item includes `city`, `humidity`, `windSpeed`, `temperature` and `turbulenceLevel`.
+
+  **Query params:** `forecastCity` (optional, e.g. `Atlanta`).
 url: "{{baseUrl}}/forecast?forecastCity=string"
 method: GET
 headers:

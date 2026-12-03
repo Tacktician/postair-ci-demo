@@ -1,5 +1,8 @@
 $kind: http-request
-description: Returns a list of METAR reports
+description: |-
+  Returns METAR observations. `metar.raw` is the original report; `wind`, `temperature`, `dewpoint` and `altimeter` are decoded.
+
+  **Query params:** `airportCode` (optional, e.g. `ATL`).
 url: "{{baseUrl}}/metars?airportCode=ATL"
 method: GET
 headers:

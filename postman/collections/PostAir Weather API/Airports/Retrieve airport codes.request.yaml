@@ -1,5 +1,10 @@
 $kind: http-request
-description: Returns a list of airport codes
+description: |-
+  Returns airport codes grouped by country.
+
+  **Query** **params**: `countryName` (optional), `airportCode` (optional, e.g. `ATL`).
+
+  **Errors**: `404` , `401`
 url: "{{baseUrl}}/airports?countryName=United States&airportCode=ATL"
 method: GET
 headers:

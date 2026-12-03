@@ -1,10 +1,29 @@
 $kind: collection
 description: |-
-  PostAir Weather API
+  # PostAir Weather API
 
-  Contact Support:
-   Name: PostAir API Team
-   Email: api@postair.example
+  Aviation weather for flight planning: airports, forecasts, METAR observations and turbulence reports.
+
+  ## Getting started
+  1. Select the **PostAir Consumer** environment (top right).
+  2. Make sure your `apiKey` is stored in your Postman Vault (see Authentication).
+  3. Send **Airports > Retrieve airport codes** to confirm you are connected.
+
+  ## Authentication
+  Every request sends your key in the `x-api-key` header. The collection reads it from the `{{apiKey}}` variable, which points at a vault secret, so the key is never stored in the collection or the repo.
+
+  If the header is missing the API returns `401`. A key without access returns `403`.
+
+  ## Errors
+  Errors use RFC 7807 `application/problem+json` and always include a `correlationId`. Quote it when you contact support.
+
+  ## Folders
+  | Folder | What it returns |
+  | --- | --- |
+  | Airports | Airport codes grouped by country. Filter with `countryName`, `airportCode`. |
+  | Forecast | City forecasts: humidity, wind, temperature, turbulence level. |
+  | Metars | Raw and decoded METAR observations per airport. |
+  | Turbulence | Turbulence reports with severity (`mild`, `moderate`, `severe`) and altitude. |
 variables:
   baseUrl: http://localhost:4500
   baseUrl1: https://education.postmanlabs.com/v1/weather
@@ -14,5 +33,5 @@ auth:
     name: apikey auth
     credentials:
       key: x-api-key
-      value: "{{apiKey}}"
+      value: "{{vault:postair-api-key}}"
       in: header
