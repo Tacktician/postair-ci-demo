@@ -1,0 +1,202 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/turbulence?airportCode=ATL"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: x-api-key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  queryParams:
+    - key: airportCode
+      value: ATL
+      disabled: false
+      description: airport code
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: x-correlation-id
+      value: string
+      disabled: false
+      description: A unique identifier for the request, used for debugging purposes
+      $type: |-
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string",
+              "description": "A unique identifier for the request, used for debugging purposes."
+            }
+          }
+        }
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "airport": {
+            "code": "string"
+          },
+          "turbulenceReport": {
+            "timestamp": "1997-07-04T09:21:08.114Z",
+            "severity": "moderate",
+            "altitude": {
+              "feet": 6634,
+              "meters": 957
+            },
+            "durationMinutes": 2375,
+            "affectedArea": {
+              "radiusNm": 4502,
+              "center": {
+                "latitude": 5895.058593987531,
+                "longitude": 6628.177276136879
+              }
+            },
+            "windSpeed": {
+              "knots": 6515,
+              "mph": 1207.6303009159683
+            },
+            "pilotReport": "string",
+            "weatherConditions": {
+              "temperatureCelsius": 4145,
+              "visibilityKm": 838.6595726016021,
+              "cloudCover": "string"
+            }
+          }
+        },
+        {
+          "airport": {
+            "code": "string"
+          },
+          "turbulenceReport": {
+            "timestamp": "2025-01-05T18:45:24.730Z",
+            "severity": "severe",
+            "altitude": {
+              "feet": 5595,
+              "meters": 6796
+            },
+            "durationMinutes": 7808,
+            "affectedArea": {
+              "radiusNm": 160,
+              "center": {
+                "latitude": 8276.675491451315,
+                "longitude": 1728.6355544313003
+              }
+            },
+            "windSpeed": {
+              "knots": 6622,
+              "mph": 8828.134845392622
+            },
+            "pilotReport": "string",
+            "weatherConditions": {
+              "temperatureCelsius": 6805,
+              "visibilityKm": 4984.001737264144,
+              "cloudCover": "string"
+            }
+          }
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "airport": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              }
+            },
+            "turbulenceReport": {
+              "type": "object",
+              "properties": {
+                "timestamp": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "severity": {
+                  "type": "string",
+                  "enum": [
+                    "light",
+                    "moderate",
+                    "severe",
+                    "extreme"
+                  ]
+                },
+                "altitude": {
+                  "type": "object",
+                  "properties": {
+                    "feet": {
+                      "type": "integer"
+                    },
+                    "meters": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "durationMinutes": {
+                  "type": "integer"
+                },
+                "affectedArea": {
+                  "type": "object",
+                  "properties": {
+                    "radiusNm": {
+                      "type": "integer"
+                    },
+                    "center": {
+                      "type": "object",
+                      "properties": {
+                        "latitude": {
+                          "type": "number"
+                        },
+                        "longitude": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  }
+                },
+                "windSpeed": {
+                  "type": "object",
+                  "properties": {
+                    "knots": {
+                      "type": "integer"
+                    },
+                    "mph": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "pilotReport": {
+                  "type": "string"
+                },
+                "weatherConditions": {
+                  "type": "object",
+                  "properties": {
+                    "temperatureCelsius": {
+                      "type": "integer"
+                    },
+                    "visibilityKm": {
+                      "type": "number"
+                    },
+                    "cloudCover": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+order: 1000

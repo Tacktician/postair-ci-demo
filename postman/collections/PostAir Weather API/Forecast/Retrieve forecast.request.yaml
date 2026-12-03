@@ -1,0 +1,27 @@
+$kind: http-request
+description: Returns a list of forecasts
+url: "{{baseUrl}}/forecast?forecastCity=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: forecastCity
+    value: string
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "description": "City to retrieve a forecast for.",
+            "type": "string"
+          }
+        }
+      }
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/Retrieve forecast.resources/examples
+order: 1000

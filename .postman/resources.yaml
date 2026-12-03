@@ -1,0 +1,14 @@
+# Use this workspace to collaborate
+workspace:
+  id: 123fe8c8-b8dc-45be-8760-a574b6bf0da9
+
+localResources:
+  specs:
+    - ../api/postair-weather-api/v1/postair-openapi.yaml
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+cloudResources:
+  specs:
+    ../api/postair-weather-api/v1/postair-openapi.yaml: a3a39c2a-ef7b-4749-942f-9f76b19f7ee9
+  globals:
+    ../postman/globals/workspace.globals.yaml: 6f4cea24-0d31-4edb-885d-17b3ab35488f
