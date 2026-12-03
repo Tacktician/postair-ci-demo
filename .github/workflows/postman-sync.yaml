@@ -32,4 +32,3 @@ jobs:
 
       - name: Publish to Postman Cloud
         run: postman workspace push -y --report-events
-~                                                      
