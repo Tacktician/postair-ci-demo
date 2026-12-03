@@ -1,10 +1,41 @@
-extends: [[spectral:oas, off]]
-
 rules:
-  operation-operationId: error
-  operation-description: warn
-  operation-tags: error
-  info-contact: warn
+  operation-operationId:
+    description: Every operation must have an operationId.
+    message: "{{path}} must define an operationId"
+    severity: error
+    given: "$.paths[*][get,put,post,delete,options,head,patch,trace]"
+    then:
+      field: operationId
+      function: truthy
+
+  operation-description:
+    description: Every operation must have a description.
+    message: "{{path}} must define a description"
+    severity: warn
+    given: "$.paths[*][get,put,post,delete,options,head,patch,trace]"
+    then:
+      field: description
+      function: truthy
+
+  operation-tags:
+    description: Every operation must have at least one tag.
+    message: "{{path}} must define at least one tag"
+    severity: error
+    given: "$.paths[*][get,put,post,delete,options,head,patch,trace]"
+    then:
+      field: tags
+      function: length
+      functionOptions:
+        min: 1
+
+  info-contact:
+    description: Info object must have a contact object.
+    message: "info.contact is missing"
+    severity: warn
+    given: "$.info"
+    then:
+      field: contact
+      function: truthy
 
   postair-get-documents-404:
     description: Every GET operation must document a 404 response.
