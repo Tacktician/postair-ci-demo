@@ -1,0 +1,18 @@
+$kind: collection
+description: |-
+  PostAir Weather API
+
+  Contact Support:
+   Name: PostAir API Team
+   Email: api@postair.example
+variables:
+  baseUrl: http://localhost:4500
+  baseUrl1: https://education.postmanlabs.com/v1/weather
+auth:
+  - id: ff5d7657-77e4-4065-b0a1-55d29e235cc5
+    type: apikey
+    name: apikey auth
+    credentials:
+      key: x-api-key
+      value: "{{apiKey}}"
+      in: header
